@@ -36,11 +36,16 @@ if skill.startswith("---\n"):
         check(bool(description) and len(description.group(1).strip()) <= 1024,
               "SKILL.md description missing or too long")
         body = skill[end+5:].strip()
-        check(core in body, "Skill body does not embed canonical core")
+        check(core not in body, "Skill body must not duplicate the core")
+        check(len(body) <= 2500, "Skill body too long")
+check(len(core) <= 1800, "Core too long")
 
 for file in ["adapters/codex/AGENTS.md", "adapters/claude-code/CLAUDE.md",
              "adapters/gemini-cli/GEMINI.md", "adapters/opencode/AGENTS.md",
-             "adapters/generic-llm/SYSTEM_PROMPT.txt"]:
+             "adapters/generic-llm/SYSTEM_PROMPT.txt", "adapters/cline/proactive-advisor.md",
+             "adapters/cursor/proactive-advisor.mdc", "adapters/cursor/user-rules.md",
+             "adapters/github-copilot/copilot-instructions.md", "adapters/grok-build/user-rules.md",
+             "adapters/roo-code/proactive-advisor.md", "adapters/windsurf/global_rules.md"]:
     check(core in read(file), f"Canonical core drift: {file}")
 
 for rel, max_chars in [("adapters/chatgpt/custom-instructions-compact.txt", 1500)]:

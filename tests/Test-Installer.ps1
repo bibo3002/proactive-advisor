@@ -27,7 +27,7 @@ try {
   & $manager -Action Uninstall @opts -Apply
   Assert ([IO.File]::ReadAllText($path) -ceq ($original+'Outside block edit')) 'Outside edit lost'
   & $manager -Action Install @opts -Apply
-  $modified = [IO.File]::ReadAllText($path).Replace('standing working agreement','edited agreement')
+  $modified = [IO.File]::ReadAllText($path).Replace('independent advisor','edited advisor')
   [IO.File]::WriteAllText($path,$modified)
   $before = (Get-FileHash -LiteralPath $path).Hash
   $rejected = $false

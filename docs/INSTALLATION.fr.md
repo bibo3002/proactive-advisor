@@ -1,6 +1,6 @@
-# Proactive Advisor 1.0-rc1
+# Proactive Advisor 1.1.0-rc1
 
-Charte comportementale universelle, instructions en anglais, documentation en français. Cette version candidate fusionne les deux prompts sources et les seize décisions du brainstorming. Elle ne modifie pas les règles de sécurité ni les autorisations de l'hôte. Le chargement automatique et le respect effectif des instructions sont deux propriétés différentes : aucun prompt ne garantit une obéissance parfaite.
+Charte comportementale universelle, instructions en anglais, documentation en français. Cette version candidate réduit le noyau aux règles utiles : trancher avant de construire, avancer sur le travail courant, confirmer avant une action lourde de conséquences, rendre compte honnêtement. Elle ne modifie pas les règles de sécurité ni les autorisations de l'hôte. Le chargement automatique et le respect effectif des instructions sont deux propriétés différentes : aucun prompt ne garantit une obéissance parfaite.
 
 ## 1. Installation sur Windows (sans administrateur)
 
@@ -35,10 +35,10 @@ La mise à jour remplace uniquement un bloc intact existant. La désinstallation
 | Claude Code | utilisateur | Script : `$HOME\.claude\CLAUDE.md`; `CLAUDE_CONFIG_DIR` pris en compte à titre de configuration alternative, à vérifier dans `/memory`. |
 | Gemini CLI | utilisateur | Script : `$HOME\.gemini\GEMINI.md` si nom de contexte par défaut. Si personnalisé, insérer le noyau dans le fichier réellement configuré. |
 | OpenCode | utilisateur | Script : `$HOME\.config\opencode\AGENTS.md`; `XDG_CONFIG_HOME` alternatif à vérifier dans votre version. |
-| ChatGPT | compte | Copier le contenu de `adapters/chatgpt/custom-instructions-full.txt` (4 310 caractères hors saut final) ou compact (1 330), en préservant vos instructions existantes et leur limite. Paramètres > Personnalisation > Instructions personnalisées, puis nouvelle conversation. |
+| ChatGPT | compte | Copier le contenu de `adapters/chatgpt/custom-instructions-full.txt` ou `-compact.txt` (les deux contiennent désormais le noyau, 1489 caractères hors saut final), en préservant vos instructions existantes et leur limite. Paramètres > Personnalisation > Instructions personnalisées, puis nouvelle conversation. |
 | Cursor / Grok Build | selon version | Copier les règles utilisateur dans le mécanisme global affiché par l'application; le fichier `.mdc` est un exemple de règle projet pour les versions qui le supportent. |
 | GitHub Copilot / VS Code | projet ou profil | Utiliser l'éditeur Agent Customizations au niveau utilisateur si disponible, ou fusionner `copilot-instructions.md` dans `.github/copilot-instructions.md` pour le projet. Vérifier les références effectivement chargées. |
-| Windsurf | utilisateur | Utiliser l'interface des Global Rules si disponible. Utiliser la version condensée si le noyau dépasse la limite de l'interface. |
+| Windsurf | utilisateur | Utiliser l'interface des Global Rules si disponible. Le noyau tient en moins de 1 500 caractères. |
 | Cline / Roo Code | selon version | Importer le texte dans les règles globales de l'extension ou le fichier projet reconnu. Ne pas présumer que le nom fourni seul active la règle. |
 | API / modèles locaux | application | Injecter `adapters/generic-llm/SYSTEM_PROMPT.txt` au niveau d'instructions approprié de chaque session/requête; préserver les règles hôtes. |
 
@@ -55,7 +55,7 @@ Documentation de référence consultée le 10 décembre 2026 :
 
 ## 3. Agent Skills
 
-Importer le dossier `skills/proactive-advisor/` dans un emplacement de Skills reconnu par l'hôte, en conservant son nom et sa structure. `SKILL.md` possède des métadonnées YAML et des références relatives. Le standard facilite la découverte automatique sur les hôtes compatibles, mais ne garantit pas le chargement intégral à chaque requête. C'est le noyau dans les instructions natives qui constitue le mécanisme permanent.
+Importer le dossier `skills/proactive-advisor/` dans un emplacement de Skills reconnu par l'hôte, en conservant son nom et sa structure. `SKILL.md` possède des métadonnées YAML ; il ne répète pas le noyau et ajoute des méthodes à la demande (décision, audit, action difficile à annuler). Le standard facilite la découverte automatique sur les hôtes compatibles, mais ne garantit pas le chargement intégral à chaque requête. C'est le noyau dans les instructions natives qui constitue le mécanisme permanent.
 
 ## 4. Vérification réelle
 
@@ -66,6 +66,6 @@ Importer le dossier `skills/proactive-advisor/` dans un emplacement de Skills re
 
 ## 5. Maintenance et état de validation
 
-Le noyau `core/AGENTS.md` est la source canonique. Les adaptateurs complets et le corps du Skill en sont des copies; après modification, les régénérer et vérifier leur cohérence. Les versions ChatGPT sont condensées manuellement; elles n'ont pas une équivalence textuelle parfaite. La version est une RC, pas une certification de compatibilité : aucun test Windows/PowerShell ni test comportemental réel multi-modèle n'a été exécuté dans l'environnement de génération. Le résultat du contrôle statique est dans `tests/validation-report.md`.
+Le noyau `core/AGENTS.md` est la source canonique. Les adaptateurs, y compris ChatGPT, en sont des copies; après modification, les régénérer et vérifier leur cohérence. Le Skill ne doit pas le recopier. La version est une RC, pas une certification de compatibilité : les tests comportementaux n'ont porté que sur un seul modèle, sans outils. Les contrôles exécutés et non exécutés sont dans `tests/validation-report.md`.
 
-Aucune licence de redistribution n'a été choisie par l'utilisateur; aucune licence externe n'est imposée par ce package. Les documents sources privés ne sont pas inclus.
+Licence : Apache 2.0 (voir `LICENSE`). Les documents sources privés ne sont pas inclus.
