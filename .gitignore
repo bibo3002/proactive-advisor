@@ -1,0 +1,25 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+# Python tooling
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+# Local installation artifacts and backups
+*.proactive-advisor-*.bak
+.proactive-advisor-*.tmp
+# Secrets and user-specific settings
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+# Generated packages
+*.zip
+*.tar.gz
