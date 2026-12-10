@@ -4,7 +4,7 @@
 
 A short set of rules: decide before building when a major choice is open, get on with routine work, confirm before consequential actions, and report truthfully. The core is written in English; agents should respond in the user's language.
 
-> **Release status: 1.1.0-rc1 (candidate, not stable).** The universal behavioral principles are not a guarantee that every model or product will obey them. Compatibility varies by host. No automatic installation is attempted when you clone this repository.
+> **Version 1.0.0.** Behavior has been evaluated with Claude Sonnet only, in text-only runs; the other adapters are untested templates. No rules guarantee that a model or product will obey them, and compatibility varies by host. No automatic installation is attempted when you clone this repository.
 
 ## Why both instructions and a Skill?
 

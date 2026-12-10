@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-The current release candidate is the only maintained version until a stable release is announced.
+Only the latest 1.x release is maintained.
 
 ## Reporting a vulnerability
 
