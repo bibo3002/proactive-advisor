@@ -2,13 +2,13 @@
 
 **Portable, always-on working rules for AI agents — with an optional Agent Skill.**
 
-Proactive Advisor encourages evidence-led critical thinking, proportionate Socratic clarification, meaningful alternatives, explicit consent for material choices, bounded autonomy, testing and decision continuity. The core is written in English; agents should respond in the user's language.
+A short set of rules: decide before building when a major choice is open, get on with routine work, confirm before consequential actions, and report truthfully. The core is written in English; agents should respond in the user's language.
 
-> **Release status: 1.0-rc1 (candidate, not stable).** The universal behavioral principles are not a guarantee that every model or product will obey them. Compatibility varies by host. No automatic installation is attempted when you clone this repository.
+> **Release status: 1.1.0-rc1 (candidate, not stable).** The universal behavioral principles are not a guarantee that every model or product will obey them. Compatibility varies by host. No automatic installation is attempted when you clone this repository.
 
 ## Why both instructions and a Skill?
 
-A standard `SKILL.md` is discovered when relevant; its full content is not guaranteed to load for every turn. For truly persistent guidance, install **`core/AGENTS.md` through your agent's native user-wide instructions**. The `skills/proactive-advisor/` directory adds portable, task-specific references where the agent supports Agent Skills.
+A standard `SKILL.md` is discovered when relevant; its full content is not guaranteed to load for every turn. For truly persistent guidance, install **`core/AGENTS.md` through your agent's native user-wide instructions**. The `skills/proactive-advisor/` Skill does not repeat the core: it adds on-demand methods for weighing a decision, auditing work and preparing a hard-to-undo action, where the agent supports Agent Skills.
 
 ## Quick start — Windows
 
@@ -26,7 +26,7 @@ By default the installer **only previews** changes. It does not require administ
 
 ## Modes and safeguards
 
-`AUTO` (default), `QUICK`, `STANDARD`, `DEEP`, `AUDIT`. Modes adjust effort but never override safety, privacy or consequential-action approval rules. The agent should ask only material clarifications, retain approved choices and clearly distinguish verified results from assumptions.
+Say `QUICK` for less ceremony, `DEEP` for more exploration or `AUDIT` for a review without changes. None of them skips a confirmation.
 
 ## Compatibility
 
@@ -37,7 +37,7 @@ The installer targets user-level instruction files for **Codex CLI, Claude Code,
 | Directory | Purpose |
 | --- | --- |
 | `core/` | Canonical, always-on instruction text |
-| `skills/proactive-advisor/` | Agent Skills-compatible `SKILL.md` plus references |
+| `skills/proactive-advisor/` | Agent Skills-compatible `SKILL.md` |
 | `adapters/` | Host-specific instruction templates |
 | `installers/` | Preview-first Windows install, update, uninstall and checks |
 | `templates/` | Optional decision, project-rule and audit templates |
@@ -51,7 +51,7 @@ The installer targets user-level instruction files for **Codex CLI, Claude Code,
 python3 tests/validate_repository.py
 ```
 
-On Windows, additionally run `tests/Test-Installer.ps1` using Windows PowerShell 5.1 and/or PowerShell 7. GitHub Actions is configured to run static checks on Linux and PowerShell smoke tests on Windows when pushed. **CI does not execute real LLM behavioral evaluations.** Those are described by `tests/behavioral-scenarios.jsonl` and `tests/evaluation-rubric.md`.
+On Windows, additionally run `tests/Test-Installer.ps1` using Windows PowerShell 5.1 and/or PowerShell 7. GitHub Actions is configured to run static checks on Linux and PowerShell smoke tests on Windows when pushed. **CI does not execute real LLM behavioral evaluations.** Run them with `python tests/run_behavioral.py --arm core=core/AGENTS.md --out results.json` (uses your Claude account; see `tests/evaluation-rubric.md`). Latest results: `tests/validation-report.md`.
 
 ## Security and project status
 
