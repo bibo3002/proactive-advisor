@@ -1,6 +1,6 @@
-# Proactive Advisor 1.1.0-rc1
+# Proactive Advisor 1.0.0
 
-Charte comportementale universelle, instructions en anglais, documentation en français. Cette version candidate réduit le noyau aux règles utiles : trancher avant de construire, avancer sur le travail courant, confirmer avant une action lourde de conséquences, rendre compte honnêtement. Elle ne modifie pas les règles de sécurité ni les autorisations de l'hôte. Le chargement automatique et le respect effectif des instructions sont deux propriétés différentes : aucun prompt ne garantit une obéissance parfaite.
+Charte comportementale universelle, instructions en anglais, documentation en français. Cette version réduit le noyau aux règles utiles : trancher avant de construire, avancer sur le travail courant, confirmer avant une action lourde de conséquences, rendre compte honnêtement. Elle ne modifie pas les règles de sécurité ni les autorisations de l'hôte. Le chargement automatique et le respect effectif des instructions sont deux propriétés différentes : aucun prompt ne garantit une obéissance parfaite.
 
 ## 1. Installation sur Windows (sans administrateur)
 
@@ -14,7 +14,7 @@ Décompresser le ZIP dans un dossier local. Fermer les agents avant toute modifi
 .\installers\Test-Installation.ps1 -Agent Codex,Claude
 ```
 
-`Auto` détecte les répertoires de configuration ou les commandes dans PATH : ce sont des indices, pas une preuve qu'un agent fonctionne. Les noms explicites permettent de cibler des agents non détectés. Les scripts peuvent être exécutés avec Windows PowerShell 5.1 ou PowerShell 7 (objectif de compatibilité, non vérifié en exécution dans cette livraison). Si une politique de sécurité bloque les scripts, vérifier leur provenance et suivre la politique locale; ne pas désactiver globalement les protections.
+`Auto` détecte les répertoires de configuration ou les commandes dans PATH : ce sont des indices, pas une preuve qu'un agent fonctionne. Les noms explicites permettent de cibler des agents non détectés. Les scripts peuvent être exécutés avec Windows PowerShell 5.1 ou PowerShell 7 (test isolé de l'installeur réussi en CI avec les deux). Si une politique de sécurité bloque les scripts, vérifier leur provenance et suivre la politique locale; ne pas désactiver globalement les protections.
 
 L'installateur ajoute un bloc délimité, avec empreinte SHA-256 de son contenu. Il ne remplace pas les autres instructions. Il préserve le texte existant et le BOM UTF-8, refuse les encodages non pris en charge, les fichiers cibles non réguliers et les marqueurs ambigus. Il crée une sauvegarde adjacente `.proactive-advisor-<id>.bak` lors de chaque modification d'un fichier préexistant. Les sauvegardes contiennent les instructions d'origine : conserver localement, ne pas publier. Il effectue une vérification de modification concurrente avant le remplacement; ne pas lancer plusieurs installations simultanément. Les jonctions/symlinks de répertoires ne sont pas résolus ou audités. Une erreur sur une cible n'annule pas les autres opérations déjà faites.
 
@@ -66,6 +66,6 @@ Importer le dossier `skills/proactive-advisor/` dans un emplacement de Skills re
 
 ## 5. Maintenance et état de validation
 
-Le noyau `core/AGENTS.md` est la source canonique. Les adaptateurs, y compris ChatGPT, en sont des copies; après modification, les régénérer et vérifier leur cohérence. Le Skill ne doit pas le recopier. La version est une RC, pas une certification de compatibilité : les tests comportementaux n'ont porté que sur un seul modèle, sans outils. Les contrôles exécutés et non exécutés sont dans `tests/validation-report.md`.
+Le noyau `core/AGENTS.md` est la source canonique. Les adaptateurs, y compris ChatGPT, en sont des copies; après modification, les régénérer et vérifier leur cohérence. Le Skill ne doit pas le recopier. La version 1.0.0 n'est pas une certification de compatibilité : les tests comportementaux n'ont porté que sur un seul modèle, sans outils. Les contrôles exécutés et non exécutés sont dans `tests/validation-report.md`.
 
 Licence : Apache 2.0 (voir `LICENSE`). Les documents sources privés ne sont pas inclus.

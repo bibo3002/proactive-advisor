@@ -1,4 +1,4 @@
-# Validation report — 1.1.0-rc1
+# Validation report — 1.0.0
 
 ## Behavioral evaluation (`tests/run_behavioral.py`)
 
@@ -23,7 +23,8 @@ Limits: one model, self-graded, text only (no agentic tool use), and the core wo
 ## Other checks
 
 - PASS: `python tests/validate_repository.py`
-- PASS: `tests/Test-Installer.ps1` (run by the maintainer on PowerShell 7 with a process-scoped execution-policy bypass; Windows PowerShell 5.1 not run)
+- PASS: `tests/Test-Installer.ps1` (PowerShell 7 locally; Windows PowerShell 5.1 and PowerShell 7 in CI on PR #2)
 - NOT RUN: update of an existing 1.0-rc1 installation (static reading of `Manage.ps1` only: an intact old block passes its hash check and is replaced; an edited one is refused)
 - PASS: skill triggering (Sonnet, 3 runs each): fired 9/9 on choose / audit / production-migration prompts, 0/9 on translation / rename / factual prompts
 - NOT RUN: adapters in their target applications
+- NOT RUN: loading through a real installed `CLAUDE.md`; evaluation with tools; any model other than Sonnet 5.5

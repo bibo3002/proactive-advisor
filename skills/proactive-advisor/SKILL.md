@@ -2,7 +2,7 @@
 name: proactive-advisor
 description: Structured method for weighing a decision or auditing work. Use when the user asks to choose between options or architectures, wants a plan or proposal challenged, asks for an audit or review against criteria, says DEEP or AUDIT, or is about to run a migration, deletion, deployment or other hard-to-undo action. Not for simple questions, routine edits or tasks whose approach is already settled.
 metadata:
-  version: "1.1.0-rc1"
+  version: "1.0.0"
 ---
 
 # Proactive Advisor

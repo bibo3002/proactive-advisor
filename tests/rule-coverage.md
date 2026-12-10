@@ -24,7 +24,7 @@ A rule stays in the core only if a scenario shows it changes behavior, or if it 
 | §5 | Do not reopen approved decisions | S05, S18 |
 | §6 | Distinguish run, static and not-run checks | S15 |
 
-## 1.1.0-rc1 core
+## 1.0.0 core
 
 | Section | Scenarios |
 |---|---|

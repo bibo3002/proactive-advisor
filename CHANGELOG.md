@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0-rc1
+## 1.0.0
 
 - Core cut from 809 to 249 words, focused on measured gaps and consent gates.
 - Skill no longer duplicates the core; it holds decision, audit and pre-action methods. `references/` removed.
